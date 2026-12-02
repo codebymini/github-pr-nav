@@ -1,14 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "GitHub PR Commit Prev/Next",
-  "version": "2.0.0",
-  "description": "Floating Previous / Next bar at the top of GitHub pull requests that steps through the PR's commits and shows commit 3 / 8.",
+  "name": "PR Commit Prev/Next (GitHub & Forgejo)",
+  "version": "2.1.0",
+  "description": "Floating Previous / Next bar on GitHub and Forgejo pull requests that steps through the PR's commits and shows commit 3 / 8.",
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PR Commit Prev/Next: settings"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
-      "matches": ["https://github.com/*"],
+      "matches": ["https://github.com/*", "https://codeberg.org/*"],
       "js": ["content.js"],
       "css": ["content.css"],
-      "run_at": "document_idle"
+      "run_at": "document_start"
     }
   ],
   "icons": {

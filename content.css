@@ -1,7 +1,9 @@
 /* Floating Prev / Next control, pinned to the bottom-right corner of the
    window so it stays visible while you scroll.
-   Uses GitHub's Primer CSS variables so it follows the light / dark /
-   high-contrast theme you have selected. */
+
+   Colours follow the site's own theme (light / dark / high contrast). Each
+   colour tries GitHub's Primer variable first, then Forgejo's, then a fixed
+   light-theme fallback:  var(--github, var(--forgejo, #fallback)) */
 #prnav-root {
   position: fixed;
   right: 24px;
@@ -11,11 +13,11 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  background: var(--overlay-bgColor, var(--bgColor-default, #ffffff));
-  border: 1px solid var(--borderColor-default, #d1d9e0);
+  background: var(--overlay-bgColor, var(--bgColor-default, var(--color-box-body, #ffffff)));
+  border: 1px solid var(--borderColor-default, var(--color-secondary, #d1d9e0));
   border-radius: 8px;
-  box-shadow: var(--shadow-floating-small, 0 0 0 1px rgba(209, 217, 224, 0.5), 0 6px 12px -3px rgba(37, 41, 46, 0.04), 0 6px 18px 0 rgba(37, 41, 46, 0.12));
-  color: var(--fgColor-default, #1f2328);
+  box-shadow: var(--shadow-floating-small, 0 0 0 1px var(--color-shadow, rgba(209, 217, 224, 0.5)), 0 6px 12px -3px rgba(37, 41, 46, 0.04), 0 6px 18px 0 var(--color-shadow, rgba(37, 41, 46, 0.12)));
+  color: var(--fgColor-default, var(--color-text, #1f2328));
   font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   user-select: none;
 }
@@ -41,19 +43,27 @@
 }
 
 #prnav-root a.prnav-btn:hover {
-  background: var(--control-transparent-bgColor-hover, var(--bgColor-muted, #f6f8fa));
+  background: var(--control-transparent-bgColor-hover, var(--bgColor-muted, var(--color-hover, #f6f8fa)));
+  color: inherit;
   text-decoration: none;
 }
 
 #prnav-root a.prnav-btn:focus-visible,
 #prnav-root a.prnav-pos:focus-visible {
-  outline: 2px solid var(--focus-outlineColor, #0969da);
+  outline: 2px solid var(--focus-outlineColor, var(--color-primary, #0969da));
   outline-offset: -2px;
 }
 
 #prnav-root .prnav-btn[aria-disabled="true"] {
   color: var(--fgColor-disabled, #818b98);
   cursor: default;
+}
+
+/* Forgejo has no "disabled text" colour that reads as disabled in its dark
+   themes, so fade the button instead. */
+#prnav-root.prnav-forgejo .prnav-btn[aria-disabled="true"] {
+  color: inherit;
+  opacity: 0.4;
 }
 
 #prnav-root .prnav-pos {
@@ -63,16 +73,16 @@
   min-width: 4.5em;
   height: 20px;
   padding: 0 8px;
-  border-left: 1px solid var(--borderColor-muted, #d1d9e0b3);
-  border-right: 1px solid var(--borderColor-muted, #d1d9e0b3);
-  color: var(--fgColor-muted, #59636e);
+  border-left: 1px solid var(--borderColor-muted, var(--color-secondary, #d1d9e0b3));
+  border-right: 1px solid var(--borderColor-muted, var(--color-secondary, #d1d9e0b3));
+  color: var(--fgColor-muted, var(--color-text-light, #59636e));
   font-variant-numeric: tabular-nums;
   text-decoration: none;
   white-space: nowrap;
 }
 
 #prnav-root a.prnav-pos:hover {
-  color: var(--fgColor-accent, #0969da);
+  color: var(--fgColor-accent, var(--color-primary, #0969da));
   text-decoration: none;
 }
 
