@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PR Commit Prev/Next – Settings</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --panel: #f6f8fa;
+        --accent: #0969da;
+        --ok: #1a7f37;
+        --error: #cf222e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --fg: #e6edf3;
+          --muted: #9198a1;
+          --border: #3d444d;
+          --panel: #151b23;
+          --accent: #4493f8;
+          --ok: #3fb950;
+          --error: #f85149;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 32px 16px 48px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 28px 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      code {
+        font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1px 4px;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+      }
+      li + li {
+        border-top: 1px solid var(--border);
+      }
+      .site {
+        flex: 1 1 200px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-weight: 600;
+      }
+      .status {
+        font-size: 12px;
+      }
+      .status.ok {
+        color: var(--ok);
+      }
+      .status.warn {
+        color: var(--error);
+      }
+      .empty {
+        padding: 12px;
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      input {
+        flex: 1 1 260px;
+        min-width: 0;
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 10px;
+      }
+      input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--muted);
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      #message {
+        min-height: 1.5em;
+        margin-top: 8px;
+      }
+      #message.ok {
+        color: var(--ok);
+      }
+      #message.error {
+        color: var(--error);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PR Commit Prev/Next</h1>
+      <p class="muted">Adds a Prev / Next bar to pull requests for stepping through their commits.</p>
+
+      <h2>Works out of the box</h2>
+      <p><code>github.com</code> and <code>codeberg.org</code> (Forgejo). Nothing to set up.</p>
+
+      <h2>Your Forgejo sites</h2>
+      <p class="muted">
+        Add self-hosted Forgejo (or Gitea) sites here. Chrome will ask to let the extension
+        read that site. It only uses it to show the bar on pull requests and to load each pull
+        request's commit list.
+      </p>
+      <ul id="sites" hidden></ul>
+      <p id="empty" class="empty muted">No sites added yet.</p>
+
+      <form id="add-form" novalidate>
+        <input
+          id="site-input"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="https://git.example.com"
+          aria-label="Forgejo site address"
+        />
+        <button class="primary" type="submit">Add site</button>
+      </form>
+      <p id="message" role="status"></p>
+      <p class="muted">After adding a site, reload any tabs you already have open on it.</p>
+    </main>
+    <script src="sites.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
